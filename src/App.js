@@ -53,7 +53,7 @@ class App extends React.Component
    
     const { jokes, index } = this.state;
     const joke = jokes[index];
-    const tweetURL = `https://twitter.com/intent/tweet?text=${joke.setup} ${joke.punchline} - ${joke.type}`;
+    const tweetURL = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${joke.setup} ${joke.punchline} - ${joke.type}`)}`;
 
     const facebookURL =
       "https://www.facebook.com/sharer/sharer.php?u=https://try-not-to-laugh-challenge.netlify.app/";
@@ -67,7 +67,7 @@ class App extends React.Component
         <h1 className="font-bold capitalize text-gray-500 dark:text-gray-400 text-center text-lg pt-4">Try-Not-to-Laugh Challenge</h1>
         </header>
 
-         <main class="flex-grow">
+         <main className="flex-grow">
         
           
         <div className="container text-gray-500 dark:text-gray-400 flex flex-col items-center justify-center gap-4 p-4 md:p-8" id="quote-box">
